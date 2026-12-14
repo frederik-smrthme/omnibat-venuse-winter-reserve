@@ -1,0 +1,12 @@
+{
+  "domain": "venus_winter_reserve",
+  "name": "Venus Winterreserve",
+  "version": "0.1.0",
+  "documentation": "https://github.com/frederik-smrthme/omnibat-venuse-winter-reserve",
+  "issue_tracker": "https://github.com/frederik-smrthme/omnibat-venuse-winter-reserve/issues",
+  "codeowners": [],
+  "config_flow": true,
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "requirements": []
+}

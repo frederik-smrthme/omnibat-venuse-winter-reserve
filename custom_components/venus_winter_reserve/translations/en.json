@@ -1,0 +1,86 @@
+{
+  "title": "Venus Winterreserve",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Assign battery and weather",
+        "description": "Pick the entities of your Venus E and the weather entity. Only the discharge limit is written, never below 12 % and never above the current SOC.",
+        "data": {
+          "soc": "Battery state of charge (SOC)",
+          "min_soc": "Discharge limit (number, Omnibattery)",
+          "weather": "Weather entity with daily forecast",
+          "manual": "Manual mode (optional): nothing is written while it is on"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This discharge limit is already controlled."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Assign battery and weather",
+        "description": "Changes reload the integration. The learned dynamic limit is kept.",
+        "data": {
+          "soc": "Battery state of charge (SOC)",
+          "min_soc": "Discharge limit (number, Omnibattery)",
+          "weather": "Weather entity with daily forecast",
+          "manual": "Manual mode (optional): nothing is written while it is on"
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "dynamic_limit": {
+        "name": "Dynamic limit"
+      },
+      "step_up": {
+        "name": "Step up per day"
+      },
+      "step_down": {
+        "name": "Step down after full charge"
+      },
+      "dyn_max": {
+        "name": "Dynamic limit maximum"
+      },
+      "full_threshold": {
+        "name": "Full at"
+      },
+      "cloud_threshold": {
+        "name": "Sunny below cloud cover"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Automation"
+      },
+      "reset_after_full": {
+        "name": "Reset to 12 % after full charge"
+      }
+    },
+    "sensor": {
+      "target_limit": {
+        "name": "Target discharge limit"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "last_full": {
+        "name": "Last full"
+      }
+    },
+    "binary_sensor": {
+      "sun_tomorrow": {
+        "name": "Sun tomorrow"
+      },
+      "sun_day_after": {
+        "name": "Sun day after tomorrow"
+      },
+      "full_today": {
+        "name": "Full today"
+      }
+    }
+  }
+}

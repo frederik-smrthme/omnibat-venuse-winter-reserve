@@ -1,0 +1,86 @@
+{
+  "title": "Venus Winterreserve",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Batterie und Wetter zuordnen",
+        "description": "Wähle die Entitäten deiner Venus E und die Wetter-Entität. Die Integration setzt nur die untere Entladegrenze, nie unter 12 % und nie über den aktuellen SOC.",
+        "data": {
+          "soc": "Ladezustand (SOC) der Batterie",
+          "min_soc": "Untere Entladegrenze (Number, Omnibattery)",
+          "weather": "Wetter-Entität mit Tagesprognose",
+          "manual": "Manueller Modus (optional): solange an, wird nichts geschrieben"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Diese Entladegrenze wird bereits gesteuert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Batterie und Wetter zuordnen",
+        "description": "Änderungen laden die Integration neu. Die gelernte dynamische Grenze bleibt erhalten.",
+        "data": {
+          "soc": "Ladezustand (SOC) der Batterie",
+          "min_soc": "Untere Entladegrenze (Number, Omnibattery)",
+          "weather": "Wetter-Entität mit Tagesprognose",
+          "manual": "Manueller Modus (optional): solange an, wird nichts geschrieben"
+        }
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "dynamic_limit": {
+        "name": "Dynamische Grenze"
+      },
+      "step_up": {
+        "name": "Stufe hoch pro Tag"
+      },
+      "step_down": {
+        "name": "Stufe runter nach Vollladung"
+      },
+      "dyn_max": {
+        "name": "Dynamische Grenze maximal"
+      },
+      "full_threshold": {
+        "name": "Gilt als voll ab"
+      },
+      "cloud_threshold": {
+        "name": "Sonnentag bei Bewölkung unter"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Automatik"
+      },
+      "reset_after_full": {
+        "name": "Nach Vollladung auf 12 % zurücksetzen"
+      }
+    },
+    "sensor": {
+      "target_limit": {
+        "name": "Ziel-Entladegrenze"
+      },
+      "status": {
+        "name": "Status"
+      },
+      "last_full": {
+        "name": "Zuletzt voll"
+      }
+    },
+    "binary_sensor": {
+      "sun_tomorrow": {
+        "name": "Sonne morgen"
+      },
+      "sun_day_after": {
+        "name": "Sonne übermorgen"
+      },
+      "full_today": {
+        "name": "Heute voll"
+      }
+    }
+  }
+}
